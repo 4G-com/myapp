@@ -3,218 +3,106 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>شبكة 4G الاسلكية</title>
-    <script src="https://cdn.tailwindcss.com"></script>
+    <title>تسجيل الدخول</title>
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap');
-        * { font-family: 'Cairo', sans-serif; }
-        html, body { overflow-x: hidden; max-width: 100vw; }
-        .container { max-width: 100%; overflow-x: hidden; }
-        .gradient-bg { background: linear-gradient(135deg, #1e40af 0%, #f97316 100%); }
-        .card-hover { transition: all 0.3s ease; }
-        .card-hover:hover { transform: translateY(-5px); box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1); }
-        .whatsapp-float { position: fixed; bottom: 120px; left: 20px; z-index: 1000; animation: pulse 2s infinite; }
-        @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
-        .cart-badge { position: absolute; top: -8px; right: -8px; background: #ef4444; color: white; border-radius: 50%; width: 20px; height: 20px; font-size: 12px; display: flex; align-items: center; justify-content: center; }
-        ::-webkit-scrollbar { width: 3px; }
-        ::-webkit-scrollbar-track { background: #f1f5f9; border-radius: 2px; }
-        ::-webkit-scrollbar-thumb { background: linear-gradient(135deg, #1e40af, #f97316); border-radius: 2px; }
-        ::-webkit-scrollbar-thumb:hover { background: linear-gradient(135deg, #1e3a8a, #ea580c); }
-        .nav-icon { width: 16px; height: 16px; margin-left: 4px; }
-        * { box-sizing: border-box; }
-        .page, main, header, nav, footer { max-width: 100vw; overflow-x: hidden; }
-        .grid { width: 100%; max-width: 100%; }
+        body {
+            font-family: sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #f4f4f9;
+        }
+        .container {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+        }
+        h1 {
+            color: #333;
+            margin-bottom: 1.5rem;
+        }
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #555;
+            text-align: right;
+        }
+        input {
+            width: 100%;
+            padding: 0.75rem;
+            margin-bottom: 1rem;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box; /* Important */
+        }
+        button {
+            width: 100%;
+            padding: 0.75rem;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        #message {
+            margin-top: 1rem;
+            color: red;
+            font-weight: bold;
+        }
     </style>
 </head>
-<body class="bg-gray-50">
-    <!-- Header -->
-    <header class="gradient-bg text-white shadow-lg fixed top-0 left-0 right-0 z-50 w-full">
-        <div class="w-full px-4 py-1">
-            <div class="flex items-center justify-between">
-                <div class="flex items-center space-x-2 space-x-reverse">
-                    <div class="bg-white p-1.5 rounded-lg"><div class="w-6 h-6 bg-blue-600 rounded flex items-center justify-center"><span class="text-white font-bold text-xs">4G</span></div></div>
-                    <div><h1 class="text-base font-bold">شبكة 4G الاسلكية</h1><p class="text-xs opacity-90">خدمات الاتصالات والإنترنت</p></div>
-                </div>
-                <div class="flex items-center space-x-3 space-x-reverse" dir="rtl">
-                    <div id="userAuthSection">
-                        <button id="loginBtn" class="bg-white bg-opacity-20 px-3 py-1.5 rounded-lg hover:bg-opacity-30 transition-all flex items-center">
-                            <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h7a3 3 0 013 3v1"/></svg>
-                            <span class="text-xs font-medium">دخول / تسجيل</span>
-                        </button>
-                        <div id="userProfile" class="hidden relative">
-                            <button id="userProfileBtn" class="bg-white bg-opacity-20 px-3 py-1.5 rounded-lg hover:bg-opacity-30 transition-all flex items-center">
-                                <div class="w-5 h-5 bg-green-500 rounded-full flex items-center justify-center ml-2"><svg class="w-3 h-3 text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg></div>
-                                <span id="userDisplayName" class="text-xs font-medium">المستخدم</span>
-                            </button>
-                            <div id="userMenu" class="hidden absolute top-full left-0 mt-2 w-48 bg-white rounded-lg shadow-lg border border-gray-200 z-50 text-gray-800">
-                                <button id="logoutBtn" class="w-full text-right px-4 py-2 text-sm text-red-600 hover:bg-red-50 flex items-center">
-                                    <svg class="w-4 h-4 ml-2 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h7a3 3 0 013 3v1"/></svg>
-                                    تسجيل الخروج
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </header>
-
-    <!-- Main Content (Your Full UI) -->
-    <main class="container mx-auto px-4 py-6 mt-16">
-        <!-- Home Page -->
-        <div id="homePage" class="page">
-            <!-- Hero Section -->
-            <div class="relative bg-gradient-to-br from-blue-600 via-purple-600 to-orange-500 shadow-2xl mb-8 overflow-hidden" style="width: 100vw; margin-left: calc(-50vw + 50%); margin-right: calc(-50vw + 50%); min-height: 25vh;">
-                <div class="relative z-10 py-4 px-4 flex items-center justify-center min-h-[25vh]">
-                    <div class="max-w-4xl mx-auto text-center w-full">
-                        <h1 class="text-xl md:text-2xl lg:text-3xl font-bold text-white mb-3 leading-tight">
-                            <span class="bg-gradient-to-r from-yellow-300 to-orange-300 bg-clip-text text-transparent">شبكة 4G الاسلكية</span>
-                        </h1>
-                        <p class="text-sm md:text-base lg:text-lg text-white text-opacity-90 mb-4 leading-relaxed">
-                            أفضل خدمات الاتصالات والإنترنت في اليمن<br>
-                            <span class="text-xs md:text-sm text-yellow-200">⚡ سرعة • 🛡️ أمان • 💎 جودة عالية</span>
-                        </p>
-                    </div>
-                </div>
-            </div>
-             <div class="mb-8">
-                <h3 class="text-2xl font-bold text-gray-800 mb-6 text-center">🛍️ خدماتنا</h3>
-                <div class="flex justify-center max-w-4xl mx-auto">
-                    <div class="card-hover bg-gradient-to-br from-green-500 to-green-600 rounded-xl shadow-lg p-6 text-center cursor-pointer hover:from-green-600 hover:to-green-700 transition-all duration-300 transform hover:scale-105 max-w-md">
-                        <div class="bg-white bg-opacity-20 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
-                            <span class="text-2xl">🇾🇪</span>
-                        </div>
-                        <h3 class="text-xl font-bold text-white mb-2">خدمات اليمن</h3>
-                        <p class="text-white text-opacity-90">بطاقات إنترنت 4G وشحن للشركات اليمنية</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </main>
-
-    <!-- Footer (Your Full Footer) -->
-    <footer class="bg-gradient-to-br from-gray-900 via-gray-800 to-blue-900 text-white mt-12">
-        <div class="container mx-auto px-4 py-10">
-            <p class="text-center text-gray-400 text-sm">© 2024 شبكة 4G الاسلكية. جميع الحقوق محفوظة.</p>
-        </div>
-    </footer>
-
-    <!-- MODALS FOR AUTHENTICATION -->
-    <div id="registerModal" class="fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center p-4" style="display: none;">
-        <div class="bg-white rounded-xl shadow-2xl max-w-md w-full">
-            <div class="p-6">
-                <h3 class="text-xl font-bold text-center mb-4">تسجيل الدخول أو إنشاء حساب</h3>
-                <form id="registerForm" class="space-y-4">
-                    <div>
-                        <label class="block text-sm font-medium text-gray-700 mb-2">رقم الهاتف (مع رمز الدولة)</label>
-                        <input type="tel" id="registerPhone" required placeholder="مثال: 967771234567" class="w-full px-4 py-3 border border-gray-300 rounded-lg">
-                    </div>
-                    <button type="submit" id="sendOtpBtn" class="w-full bg-blue-600 hover:bg-blue-700 text-white py-3 rounded-lg font-bold">إرسال رمز التحقق</button>
-                </form>
-                <p id="registerMessage" class="text-center mt-4 text-red-500"></p>
-            </div>
-        </div>
-    </div>
-    
-    <!-- Toast Notification -->
-    <div id="toastNotification" class="fixed top-20 right-4 bg-green-500 text-white rounded-lg shadow-lg p-4 transform translate-x-full transition-transform duration-300 ease-in-out z-50">
-        <p id="toastMessage"></p>
+<body>
+    <div class="container">
+        <h1>تسجيل الدخول أو إنشاء حساب</h1>
+        <form id="otp-form">
+            <label for="phone">رقم الهاتف (مع رمز الدولة)</label>
+            <input type="tel" id="phone" name="phone" required>
+            <button type="submit">إرسال رمز التحقق</button>
+        </form>
+        <p id="message"></p>
     </div>
 
-    <!-- THE FINAL INTEGRATED JAVASCRIPT -->
     <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            const loginBtn = document.getElementById('loginBtn');
-            const userProfile = document.getElementById('userProfile');
-            const userProfileBtn = document.getElementById('userProfileBtn');
-            const userDisplayName = document.getElementById('userDisplayName');
-            const userMenu = document.getElementById('userMenu');
-            const logoutBtn = document.getElementById('logoutBtn');
-            const registerModal = document.getElementById('registerModal');
-            const registerForm = document.getElementById('registerForm');
-            const registerPhoneInput = document.getElementById('registerPhone');
-            const sendOtpBtn = document.getElementById('sendOtpBtn');
-            const registerMessage = document.getElementById('registerMessage');
-            const toast = document.getElementById('toastNotification');
-            const toastMessage = document.getElementById('toastMessage');
+        document.getElementById('otp-form').addEventListener('submit', async function(event) {
+            event.preventDefault();
+            const phone = document.getElementById('phone').value;
+            const messageElement = document.getElementById('message');
+            messageElement.textContent = 'جاري إرسال الرمز...';
 
-            function showToast(message) {
-                toastMessage.textContent = message;
-                toast.classList.remove('translate-x-full');
-                setTimeout(() => {
-                    toast.classList.add('translate-x-full');
-                }, 3000);
-            }
+            try {
+                // *** هذا هو السطر الذي تم تعديله ***
+                const response = await fetch('./api/send-otp', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ phone: phone }),
+                });
 
-            function updateUserUI(phone) {
-                loginBtn.style.display = 'none';
-                userProfile.style.display = 'block';
-                userDisplayName.textContent = `+${phone}`;
-                localStorage.setItem('currentUserPhone', phone);
-            }
+                const result = await response.json();
 
-            function logout() {
-                localStorage.removeItem('currentUserPhone');
-                loginBtn.style.display = 'block';
-                userProfile.style.display = 'none';
-                userMenu.classList.add('hidden');
-                showToast('تم تسجيل الخروج بنجاح');
-            }
-
-            function toggleUserMenu() {
-                userMenu.classList.toggle('hidden');
-            }
-
-            loginBtn.addEventListener('click', () => {
-                registerModal.style.display = 'flex';
-            });
-
-            logoutBtn.addEventListener('click', logout);
-            userProfileBtn.addEventListener('click', toggleUserMenu);
-
-            registerForm.addEventListener('submit', async (e) => {
-                e.preventDefault();
-                const phone = registerPhoneInput.value.trim();
-                if (!phone) {
-                    registerMessage.textContent = 'الرجاء إدخال رقم الهاتف.';
-                    return;
+                if (response.ok) {
+                    // إذا نجح إرسال الرمز، قم بتوجيه المستخدم إلى صفحة التحقق
+                    // مع تمرير رقم الهاتف كـ query parameter
+                    window.location.href = `verify.html?phone=${encodeURIComponent(phone)}`;
+                } else {
+                    // عرض رسالة الخطأ من الخادم
+                    messageElement.textContent = result.error || 'حدث خطأ غير متوقع.';
                 }
-                
-                sendOtpBtn.disabled = true;
-                sendOtpBtn.textContent = 'جاري الإرسال...';
-                registerMessage.textContent = '';
-
-                try {
-                    const response = await fetch('/api/send-otp', {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify({ phone: phone }),
-                    });
-                    const result = await response.json();
-                    if (response.ok && result.success) {
-                        window.location.href = `/verify.html?phone=${phone}`;
-                    } else {
-                        throw new Error(result.message || 'فشل إرسال الرمز.');
-                    }
-                } catch (error) {
-                    registerMessage.textContent = error.message;
-                } finally {
-                    sendOtpBtn.disabled = false;
-                    sendOtpBtn.textContent = 'إرسال رمز التحقق';
-                }
-            });
-
-            // Close modal if clicking outside of it
-            registerModal.addEventListener('click', (e) => {
-                if (e.target === registerModal) {
-                    registerModal.style.display = 'none';
-                }
-            });
-
-            // Check for logged-in user on page load
-            const savedPhone = localStorage.getItem('currentUserPhone');
-            if (savedPhone) {
-                updateUserUI(savedPhone);
+            } catch (error) {
+                console.error('Fetch Error:', error);
+                // عرض رسالة خطأ في حالة فشل الاتصال بالخادم
+                messageElement.textContent = 'فشل الاتصال بالخادم. يرجى التحقق من الشبكة والمحاولة مرة أخرى. الخطأ: ' + error.message;
             }
         });
     </script>

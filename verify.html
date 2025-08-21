@@ -4,83 +4,116 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>التحقق من الرمز</title>
-    <script src="https://cdn.tailwindcss.com"></script>
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap');
-        body { font-family: 'Cairo', sans-serif; }
+        body {
+            font-family: sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #f4f4f9;
+        }
+        .container {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+        }
+        h1 {
+            color: #333;
+            margin-bottom: 1.5rem;
+        }
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #555;
+            text-align: right;
+        }
+        input {
+            width: 100%;
+            padding: 0.75rem;
+            margin-bottom: 1rem;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box; /* Important */
+        }
+        button {
+            width: 100%;
+            padding: 0.75rem;
+            background-color: #28a745;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+        button:hover {
+            background-color: #218838;
+        }
+        #message {
+            margin-top: 1rem;
+            font-weight: bold;
+        }
+        .success {
+            color: green;
+        }
+        .error {
+            color: red;
+        }
     </style>
 </head>
-<body class="bg-gray-100 flex items-center justify-center min-h-screen">
-    <div class="bg-white p-8 rounded-lg shadow-lg max-w-sm w-full">
-        <h1 class="text-2xl font-bold text-center mb-2">التحقق من الرمز</h1>
-        <p class="text-gray-600 text-center mb-6">لقد أرسلنا رمز تحقق إلى هاتفك. الرجاء إدخاله أدناه.</p>
-        <form id="verifyForm">
-            <div class="mb-4">
-                <label for="otp" class="block text-gray-700 text-sm font-bold mb-2">رمز التحقق:</label>
-                <input type="text" id="otp" name="otp" required
-                       class="shadow appearance-none border rounded w-full py-3 px-4 text-gray-700 leading-tight focus:outline-none focus:shadow-outline text-center tracking-widest text-lg"
-                       placeholder="______" maxlength="6">
-            </div>
-            <div class="flex items-center justify-between">
-                <button type="submit" id="verifyBtn"
-                        class="bg-green-500 hover:bg-green-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline w-full">
-                    تحقق
-                </button>
-            </div>
+<body>
+    <div class="container">
+        <h1>التحقق من الرمز</h1>
+        <form id="verify-form">
+            <label for="code">الرمز الذي تم إرساله إلى هاتفك</label>
+            <input type="text" id="code" name="code" required>
+            <button type="submit">تحقق من الرمز</button>
         </form>
-        <p id="message" class="text-red-500 text-center mt-4"></p>
-        <div class="text-center mt-4">
-            <a href="/index.html" class="text-blue-500 hover:text-blue-700 text-sm">العودة إلى الرئيسية</a>
-        </div>
+        <p id="message"></p>
     </div>
 
     <script>
-        const verifyForm = document.getElementById('verifyForm');
-        const otpInput = document.getElementById('otp');
-        const messageElement = document.getElementById('message');
-        const verifyBtn = document.getElementById('verifyBtn');
-
+        // استخراج رقم الهاتف من عنوان URL
         const urlParams = new URLSearchParams(window.location.search);
         const phone = urlParams.get('phone');
 
-        if (!phone) {
-            messageElement.textContent = 'خطأ: رقم الهاتف غير موجود. الرجاء المحاولة مرة أخرى.';
-        }
-
-        verifyForm.addEventListener('submit', async (e) => {
-            e.preventDefault();
-            const code = otpInput.value;
-            messageElement.textContent = '';
-            verifyBtn.disabled = true;
-            verifyBtn.textContent = 'جاري التحقق...';
-
-            if (!code || code.length !== 6) {
-                messageElement.textContent = 'الرجاء إدخال رمز صحيح مكون من 6 أرقام.';
-                verifyBtn.disabled = false;
-                verifyBtn.textContent = 'تحقق';
-                return;
-            }
+        document.getElementById('verify-form').addEventListener('submit', async function(event) {
+            event.preventDefault();
+            const code = document.getElementById('code').value;
+            const messageElement = document.getElementById('message');
+            messageElement.textContent = 'جاري التحقق...';
+            messageElement.className = '';
 
             try {
-                const response = await fetch('/api/verify-otp', {
+                // *** هذا هو السطر الذي تم تعديله ***
+                const response = await fetch('./api/verify-otp', {
                     method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ phone, code }),
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ phone: phone, code: code }),
                 });
 
                 const result = await response.json();
 
                 if (response.ok && result.success) {
-                    alert('تم التحقق بنجاح! مرحباً بك.');
-                    localStorage.setItem('currentUserPhone', phone);
-                    window.location.href = '/index.html';
+                    messageElement.textContent = 'تم التحقق بنجاح!';
+                    messageElement.className = 'success';
+                    // يمكنك هنا توجيه المستخدم إلى صفحة لوحة التحكم أو الصفحة الرئيسية
+                    // window.location.href = '/dashboard.html';
                 } else {
-                    throw new Error(result.message || 'رمز التحقق غير صحيح.');
+                    messageElement.textContent = result.error || 'رمز التحقق غير صحيح.';
+                    messageElement.className = 'error';
                 }
             } catch (error) {
-                messageElement.textContent = error.message;
-                verifyBtn.disabled = false;
-                verifyBtn.textContent = 'تحقق';
+                console.error('Fetch Error:', error);
+                messageElement.textContent = 'فشل الاتصال بالخادم. يرجى المحاولة مرة أخرى.';
+                messageElement.className = 'error';
             }
         });
     </script>
